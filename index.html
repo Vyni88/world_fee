@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Word Frequency</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Word Frequency</h1>
+
+      <fieldset class="input-mode">
+        <legend class="visually-hidden">Fonte do texto</legend>
+        <label>
+          <input type="radio" name="input-mode" value="text" checked />
+          Text
+        </label>
+        <label>
+          <input type="radio" name="input-mode" value="url" />
+          URL
+        </label>
+      </fieldset>
+
+      <label for="text-input" class="visually-hidden">Texto para análise</label>
+      <textarea
+        id="text-input"
+        class="text-input"
+        maxlength="2048"
+        placeholder="Cole ou digite um texto (máximo de 2048 caracteres)..."
+      ></textarea>
+
+      <label for="url-input" class="visually-hidden">URL da página para análise</label>
+      <input
+        id="url-input"
+        class="url-input"
+        type="url"
+        placeholder="https://exemplo.com/pagina"
+        hidden
+      />
+
+      <button id="translate-btn" class="translate-btn" type="button">
+        Translate
+      </button>
+
+      <p id="error-message" class="error-message" hidden></p>
+
+      <table id="frequency-table" class="frequency-table">
+        <thead>
+          <tr>
+            <th>Word</th>
+            <th>Frequency</th>
+          </tr>
+        </thead>
+        <tbody id="frequency-table-body"></tbody>
+      </table>
+
+      <div class="chart-container">
+        <canvas id="frequency-chart"></canvas>
+      </div>
+    </main>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
