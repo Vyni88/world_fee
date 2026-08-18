@@ -45,6 +45,8 @@
 
       <p id="error-message" class="error-message" hidden></p>
 
+      <p id="stats-line" class="stats-line" hidden></p>
+
       <table id="frequency-table" class="frequency-table">
         <thead>
           <tr>
@@ -55,8 +57,33 @@
         <tbody id="frequency-table-body"></tbody>
       </table>
 
-      <div class="chart-container">
+      <div class="viz-tabs" role="tablist">
+        <button
+          id="tab-chart"
+          class="viz-tab is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+        >
+          Bar chart
+        </button>
+        <button
+          id="tab-cloud"
+          class="viz-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+        >
+          Word Cloud
+        </button>
+      </div>
+
+      <div id="chart-container" class="chart-container">
         <canvas id="frequency-chart"></canvas>
+      </div>
+
+      <div id="cloud-container" class="chart-container" hidden>
+        <canvas id="frequency-cloud"></canvas>
       </div>
     </main>
 

@@ -12,3 +12,10 @@ export function countWordFrequency(text) {
     .map(([word, count]) => ({ word, count }))
     .sort((a, b) => b.count - a.count || a.word.localeCompare(b.word));
 }
+
+export function computeStats(rows) {
+  return {
+    totalWords: rows.reduce((sum, row) => sum + row.count, 0),
+    uniqueWords: rows.length,
+  };
+}

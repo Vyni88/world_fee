@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countWordFrequency } from "../js/wordCounter.js";
+import { countWordFrequency, computeStats } from "../js/wordCounter.js";
 
 describe("countWordFrequency", () => {
   it("counts occurrences of each unique word", () => {
@@ -38,5 +38,16 @@ describe("countWordFrequency", () => {
   it("breaks ties alphabetically", () => {
     const result = countWordFrequency("banana apple");
     expect(result.map((r) => r.word)).toEqual(["apple", "banana"]);
+  });
+});
+
+describe("computeStats", () => {
+  it("sums occurrences and counts unique words", () => {
+    const rows = countWordFrequency("the cat sat on the mat");
+    expect(computeStats(rows)).toEqual({ totalWords: 6, uniqueWords: 5 });
+  });
+
+  it("returns zeros for an empty result set", () => {
+    expect(computeStats([])).toEqual({ totalWords: 0, uniqueWords: 0 });
   });
 });

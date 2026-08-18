@@ -12,9 +12,13 @@ frequência. Especificação completa em [app.md](app.md).
 - **Frontend:** HTML + CSS + JavaScript puro (Vanilla JS), sem framework.
 - **Build/dev server:** Vite.
 - **Testes:** Vitest.
-- **Gráfico (Fase 6):** Chart.js.
+- **Gráfico (Fase 6):** Chart.js (bar chart).
+- **Word Cloud (Fase 8):** biblioteca `wordcloud` (wordcloud2.js), renderizada
+  em canvas.
 - **Backend (Fase 7, só quando necessário):** Node.js + Express como proxy
   simples para buscar e extrair texto de uma URL (contorna CORS).
+- **Cores/tema:** paleta sequencial azul + modo escuro automático
+  (`prefers-color-scheme`), tokens definidos em `js/theme.js` e `css/style.css`.
 
 Não usar React/Svelte a menos que o escopo cresça além do previsto — o app
 core é simples o suficiente para vanilla JS.
@@ -37,6 +41,10 @@ core é simples o suficiente para vanilla JS.
 7. ✅ **Bônus — análise por URL:** toggle Text/URL na UI; proxy backend
    (Express, `server/proxy.js`) busca a página e extrai texto puro,
    reaproveitando a lógica de contagem da Fase 3.
+8. ✅ **Bônus — Word Cloud e polimento visual:** abas Bar chart / Word Cloud;
+   cor por frequência via rampa sequencial (paleta acessível, validada contra
+   contraste e CVD); modo escuro automático; linha de estatísticas (total de
+   palavras / únicas).
 
 ## Estrutura de pastas
 
@@ -49,13 +57,16 @@ world_fee/
 ├── css/
 │   └── style.css
 ├── js/
-│   ├── app.js           # entrada, orquestra eventos da UI e alternância text/URL
-│   ├── wordCounter.js    # lógica pura de contagem/ordenação
+│   ├── app.js           # entrada, orquestra eventos da UI, abas e alternância text/URL
+│   ├── wordCounter.js    # lógica pura de contagem/ordenação/estatísticas
 │   ├── ui.js             # renderização da tabela e mensagens de erro
-│   ├── chart.js          # renderização do gráfico (Chart.js)
-│   └── urlFetcher.js     # cliente HTTP para o proxy backend
+│   ├── chart.js          # renderização do gráfico de barras (Chart.js)
+│   ├── wordCloud.js       # renderização da word cloud (wordcloud2.js)
+│   ├── theme.js           # paleta de cores e helpers de tema (claro/escuro)
+│   └── urlFetcher.js      # cliente HTTP para o proxy backend
 ├── tests/
-│   └── wordCounter.test.js
+│   ├── wordCounter.test.js
+│   └── theme.test.js
 └── server/
     └── proxy.js          # proxy Express: busca URL e extrai texto (contorna CORS)
 ```
